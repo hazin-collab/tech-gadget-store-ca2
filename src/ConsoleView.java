@@ -25,15 +25,20 @@ public class ConsoleView {
     }
 
     public <T> T choose(String label, List<T> options) {
+        output.println();
         for (int i = 0; i < options.size(); i++) {
             show((i + 1) + ". " + options.get(i));
+            output.println();
         }
         while (true) {
             String value = prompt(label);
             if (value == null) return null;
             try {
                 int number = Integer.parseInt(value);
-                if (number >= 1 && number <= options.size()) return options.get(number - 1);
+                if (number >= 1 && number <= options.size()) {
+                    output.println();
+                    return options.get(number - 1);
+                }
             } catch (NumberFormatException ignored) {
                 // Repeat the prompt for non-numeric input.
             }
